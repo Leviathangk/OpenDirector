@@ -1,6 +1,6 @@
 import type { ModelConfigInput } from "../../backend/models.ts";
-import type { ModelConfig, ModelKind } from "../../backend/rules.ts";
-import { getActiveLocale } from "../../i18n/messages.ts";
+import { isLocalComfyui, type ModelConfig, type ModelKind } from "../../backend/rules.ts";
+import { getActiveLocale, tNow } from "../../i18n/messages.ts";
 
 /** Preset labels are product copy; ids, protocols and URLs stay stable. */
 const EN_NAMES: Record<string, string> = {
@@ -496,7 +496,7 @@ export function providerOptions(
 
 export function providerLabel(model: ModelConfig) {
   if (model.protocol === "comfyui") {
-    return getActiveLocale() === "en-US" ? "Local model" : "本地模型";
+    return tNow(isLocalComfyui(model) ? "models.localH3.provider" : "models.comfyuiRemoteProvider");
   }
   return (
     providerOptions(model.kind).find(

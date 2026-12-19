@@ -46,6 +46,7 @@ from opendirector_api.voices import voice_routes
 from opendirector_api.local_h3 import local_h3_routes
 from opendirector.local_h3.manager import LocalH3Manager
 from opendirector.local_h3.moss_runtime import MossManager
+from opendirector.domain.providers.comfyui import is_local_comfyui
 from opendirector.domain.providers.local_models import local_error
 from opendirector_api.lan import LanAccess
 from opendirector_api.local_models import local_model_routes
@@ -109,7 +110,7 @@ def create_app(store: LocalProjects | None = None, chat_provider=None, generatio
     local_moss = creation_generation.provider.comfy_moss.manager if generation_provider is None else MossManager()
 
     def local_runtime_state(item: dict) -> dict:
-        if item.get('protocol') == 'comfyui':
+        if is_local_comfyui(item):
             try:
                 runtime = local_moss if item['kind'] == 'image' else local_h3
                 port = urlparse(item['url']).port or runtime.supervisor.port
