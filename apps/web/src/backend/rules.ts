@@ -160,9 +160,10 @@ export function isMusicModel(model: Pick<ModelConfig, "kind" | "protocol">) {
 }
 
 export function isLocalComfyui(
-  model: Pick<ModelConfig, "protocol" | "url"> | null | undefined,
+  model: Pick<ModelConfig, "kind" | "protocol" | "url"> | null | undefined,
 ) {
   if (!model || model.protocol !== "comfyui") return false;
+  if (model.kind !== "video") return true;
   try {
     const host = new URL(model.url).hostname
       .replace(/^\[|\]$/g, "")
@@ -181,7 +182,7 @@ export function isLocalComfyui(
 }
 
 export function localComfyuiStopped(
-  model: Pick<ModelConfig, "protocol" | "url" | "localRuntimeRunning"> | null | undefined,
+  model: Pick<ModelConfig, "kind" | "protocol" | "url" | "localRuntimeRunning"> | null | undefined,
 ) {
   return isLocalComfyui(model) && model?.localRuntimeRunning === false;
 }
